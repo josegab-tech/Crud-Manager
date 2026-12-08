@@ -34,7 +34,7 @@ public class Shipment {
 	@NotBlank(message="Status não pode ser vazio.")
 	private String status;
 	
-	@NotNull(message="Selecione uma trasnportadora.")
+	@NotNull(message="Selecione uma transportadora.")
 	@ManyToOne
 	@JoinColumn(name="carrier_id")
 	private Carrier carrier;

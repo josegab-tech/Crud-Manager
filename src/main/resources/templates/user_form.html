@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<div th:replace="cabecalho :: head"></div>
+	<title>Crud Manager - Usuário</title>
+</head>
+<body class="bg-light">
+	<div th:replace="cabecalho :: navbar"></div>
+
+	<div class="container my-4">
+		<div class="row justify-content-center">
+			<div class="col-md-7">
+				<div class="card shadow-sm border-0">
+					<div class="card-header bg-white py-3">
+						<h4 class="mb-0 text-primary">Cadastro de Usuário</h4>
+					</div>
+					<div class="card-body">
+						<form action="#" method="POST" th:action="@{/users/save}" th:object="${usuario}">
+							<input type="hidden" id="id" th:field="*{id}">
+
+							<div class="form-group">
+								<label>Nome</label>
+								<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger small d-block"></span>
+								<input type="text" placeholder="Nome completo" class="form-control" th:field="*{name}">
+							</div>
+
+							<div class="form-row">
+								<div class="form-group col-md-8">
+									<label>Email</label>
+									<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small d-block"></span>
+									<input type="text" placeholder="email@exemplo.com" class="form-control" th:field="*{email}">
+								</div>
+								<div class="form-group col-md-4">
+									<label>Gênero</label>
+									<span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="text-danger small d-block"></span>
+									<input type="text" placeholder="M / F" class="form-control" th:field="*{gender}">
+								</div>
+							</div>
+
+							<hr>
+							<h6 class="text-muted mb-3">Endereço</h6>
+							<input type="hidden" id="id_addr" th:field="*{address.id}">
+
+							<div class="form-row">
+								<div class="form-group col-md-9">
+									<label>Logradouro</label>
+									<span th:if="${#fields.hasErrors('address.place')}" th:errors="*{address.place}" class="text-danger small d-block"></span>
+									<input type="text" placeholder="Rua / Avenida" class="form-control" th:field="*{address.place}">
+								</div>
+								<div class="form-group col-md-3">
+									<label>Número</label>
+									<span th:if="${#fields.hasErrors('address.number')}" th:errors="*{address.number}" class="text-danger small d-block"></span>
+									<input type="number" placeholder="Nº" class="form-control" th:field="*{address.number}">
+								</div>
+							</div>
+
+							<div class="form-row">
+								<div class="form-group col-md-7">
+									<label>Cidade</label>
+									<span th:if="${#fields.hasErrors('address.city')}" th:errors="*{address.city}" class="text-danger small d-block"></span>
+									<input type="text" placeholder="Cidade" class="form-control" th:field="*{address.city}">
+								</div>
+								<div class="form-group col-md-5">
+									<label>CEP</label>
+									<span th:if="${#fields.hasErrors('address.zipCode')}" th:errors="*{address.zipCode}" class="text-danger small d-block"></span>
+									<input type="number" placeholder="CEP (apenas números)" class="form-control" th:field="*{address.zipCode}">
+								</div>
+							</div>
+
+							<div class="d-flex justify-content-between mt-4">
+								<a class="btn btn-outline-secondary" th:href="@{/users}">Voltar</a>
+								<button type="submit" class="btn btn-primary px-4">Salvar</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

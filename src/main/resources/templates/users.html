@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<div th:replace="cabecalho :: head"></div>
+	<title>Crud Manager - Usuários</title>
+</head>
+<body class="bg-light">
+	<div th:replace="cabecalho :: navbar"></div>
+
+	<div class="container my-4">
+		<div class="card shadow-sm border-0">
+			<div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+				<h4 class="mb-0 text-primary">Usuários</h4>
+				<div>
+					<a th:href="@{/}" class="btn btn-outline-secondary btn-sm mr-2">Início</a>
+					<a th:href="@{/users/form}" class="btn btn-primary btn-sm">Adicionar Usuário</a>
+				</div>
+			</div>
+			<div class="card-body p-0">
+				<table class="table table-hover table-striped mb-0">
+					<thead class="thead-light">
+						<tr>
+							<th>Nome</th>
+							<th>Email</th>
+							<th>Gênero</th>
+							<th>Endereço</th>
+							<th class="text-right">Ações</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="user : ${usuariosList}">
+							<td class="align-middle" th:text="${user.name}"></td>
+							<td class="align-middle" th:text="${user.email}"></td>
+							<td class="align-middle" th:text="${user.gender}"></td>
+							<td class="align-middle" th:text="${user.address.place + ', n° ' + user.address.number}"></td>
+							<td class="text-right align-middle">
+								<a class="btn btn-outline-primary btn-sm" th:href="@{/users/update/{id}(id=${user.id})}">Alterar</a>
+								<a class="btn btn-outline-danger btn-sm" th:href="@{/users/delete/{id}(id=${user.id})}">Excluir</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

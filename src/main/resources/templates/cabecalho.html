@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<th:block th:fragment="head">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet"
+		  href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+		  integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z"
+		  crossorigin="anonymous">
+</th:block>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+	<div class="container">
+		<a class="navbar-brand font-weight-bold" th:href="@{/}">Crud Manager</a>
+		<div class="navbar-nav mr-auto">
+			<a class="nav-item nav-link" th:href="@{/users}">Usuários</a>
+			<a class="nav-item nav-link" th:href="@{/carriers}">Transportadoras</a>
+			<a class="nav-item nav-link" th:href="@{/shipments}">Encomendas</a>
+		</div>
+		<div class="d-flex align-items-center">
+			<span class="text-light mr-3 small">
+				Olá, <strong sec:authentication="name"></strong>
+			</span>
+			<form th:action="@{/logout}" method="post" class="m-0">
+				<button type="submit" class="btn btn-outline-light btn-sm">Sair</button>
+			</form>
+		</div>
+	</div>
+</nav>
+
+</html>
